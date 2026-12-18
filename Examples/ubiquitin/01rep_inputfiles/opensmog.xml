@@ -1,0 +1,176 @@
+<OpenSMOGforces>
+ <nonbond>
+  <nonbond_bytype>
+   <expression expr="C12(type1,type2)/(r^12) - C10(type1,type2)/(r^10)"/>
+   <parameter>C10</parameter>
+   <parameter>C12</parameter>
+   <nonbond_param type1="CA" type2="CA" C10="0.000000e+00" C12="1.677722e-05"/>
+  </nonbond_bytype>
+ </nonbond>
+ <contacts>
+  <contacts_type name="prot_contacts0_LJ-10-12">
+   <expression expr="eps*( 5*((r0/r)^12) - 6*((r0/r)^10) )"/>
+   <parameter>r0</parameter>
+   <parameter>eps</parameter>
+   <interaction i="1" j="15" r0="8.205801e-01" eps="1.000000e+00"/>
+   <interaction i="1" j="16" r0="5.505705e-01" eps="1.000000e+00"/>
+   <interaction i="1" j="17" r0="5.363759e-01" eps="1.000000e+00"/>
+   <interaction i="1" j="18" r0="5.890974e-01" eps="1.000000e+00"/>
+   <interaction i="1" j="19" r0="7.960014e-01" eps="1.000000e+00"/>
+   <interaction i="1" j="56" r0="1.111885e+00" eps="1.000000e+00"/>
+   <interaction i="1" j="61" r0="1.026822e+00" eps="1.000000e+00"/>
+   <interaction i="1" j="62" r0="8.100019e-01" eps="1.000000e+00"/>
+   <interaction i="1" j="63" r0="5.390627e-01" eps="1.000000e+00"/>
+   <interaction i="2" j="14" r0="6.621238e-01" eps="1.000000e+00"/>
+   <interaction i="2" j="15" r0="5.690828e-01" eps="1.000000e+00"/>
+   <interaction i="2" j="63" r0="5.788340e-01" eps="1.000000e+00"/>
+   <interaction i="2" j="64" r0="5.544664e-01" eps="1.000000e+00"/>
+   <interaction i="2" j="65" r0="7.984665e-01" eps="1.000000e+00"/>
+   <interaction i="3" j="13" r0="8.469335e-01" eps="1.000000e+00"/>
+   <interaction i="3" j="14" r0="5.817336e-01" eps="1.000000e+00"/>
+   <interaction i="3" j="15" r0="5.513494e-01" eps="1.000000e+00"/>
+   <interaction i="3" j="17" r0="7.205428e-01" eps="1.000000e+00"/>
+   <interaction i="3" j="61" r0="8.756476e-01" eps="1.000000e+00"/>
+   <interaction i="3" j="62" r0="8.129590e-01" eps="1.000000e+00"/>
+   <interaction i="3" j="65" r0="5.266784e-01" eps="1.000000e+00"/>
+   <interaction i="3" j="67" r0="7.718827e-01" eps="1.000000e+00"/>
+   <interaction i="4" j="12" r0="6.401085e-01" eps="1.000000e+00"/>
+   <interaction i="4" j="13" r0="5.711633e-01" eps="1.000000e+00"/>
+   <interaction i="4" j="14" r0="4.620089e-01" eps="1.000000e+00"/>
+   <interaction i="4" j="64" r0="6.551199e-01" eps="1.000000e+00"/>
+   <interaction i="4" j="65" r0="6.242197e-01" eps="1.000000e+00"/>
+   <interaction i="4" j="66" r0="4.515032e-01" eps="1.000000e+00"/>
+   <interaction i="4" j="67" r0="6.278148e-01" eps="1.000000e+00"/>
+   <interaction i="5" j="11" r0="8.454063e-01" eps="1.000000e+00"/>
+   <interaction i="5" j="12" r0="5.463835e-01" eps="1.000000e+00"/>
+   <interaction i="5" j="13" r0="5.115968e-01" eps="1.000000e+00"/>
+   <interaction i="5" j="15" r0="7.578904e-01" eps="1.000000e+00"/>
+   <interaction i="5" j="30" r0="8.807841e-01" eps="1.000000e+00"/>
+   <interaction i="5" j="43" r0="8.609223e-01" eps="1.000000e+00"/>
+   <interaction i="5" j="67" r0="4.861091e-01" eps="1.000000e+00"/>
+   <interaction i="5" j="69" r0="6.440582e-01" eps="1.000000e+00"/>
+   <interaction i="6" j="11" r0="6.131489e-01" eps="1.000000e+00"/>
+   <interaction i="6" j="12" r0="4.302711e-01" eps="1.000000e+00"/>
+   <interaction i="6" j="66" r0="6.772205e-01" eps="1.000000e+00"/>
+   <interaction i="6" j="67" r0="6.302442e-01" eps="1.000000e+00"/>
+   <interaction i="6" j="68" r0="4.974790e-01" eps="1.000000e+00"/>
+   <interaction i="6" j="69" r0="6.038178e-01" eps="1.000000e+00"/>
+   <interaction i="7" j="11" r0="5.571434e-01" eps="1.000000e+00"/>
+   <interaction i="7" j="13" r0="7.988525e-01" eps="1.000000e+00"/>
+   <interaction i="7" j="69" r0="5.010755e-01" eps="1.000000e+00"/>
+   <interaction i="8" j="69" r0="7.066534e-01" eps="1.000000e+00"/>
+   <interaction i="8" j="70" r0="6.555818e-01" eps="1.000000e+00"/>
+   <interaction i="11" j="34" r0="1.067045e+00" eps="1.000000e+00"/>
+   <interaction i="13" j="30" r0="8.357694e-01" eps="1.000000e+00"/>
+   <interaction i="13" j="33" r0="8.733614e-01" eps="1.000000e+00"/>
+   <interaction i="13" j="34" r0="8.499136e-01" eps="1.000000e+00"/>
+   <interaction i="14" j="33" r0="9.733537e-01" eps="1.000000e+00"/>
+   <interaction i="15" j="26" r0="8.392815e-01" eps="1.000000e+00"/>
+   <interaction i="15" j="29" r0="7.623695e-01" eps="1.000000e+00"/>
+   <interaction i="15" j="30" r0="7.855061e-01" eps="1.000000e+00"/>
+   <interaction i="15" j="33" r0="8.957397e-01" eps="1.000000e+00"/>
+   <interaction i="16" j="29" r0="8.941362e-01" eps="1.000000e+00"/>
+   <interaction i="17" j="21" r0="6.784352e-01" eps="1.000000e+00"/>
+   <interaction i="17" j="26" r0="7.569158e-01" eps="1.000000e+00"/>
+   <interaction i="17" j="29" r0="9.028756e-01" eps="1.000000e+00"/>
+   <interaction i="17" j="56" r0="8.898807e-01" eps="1.000000e+00"/>
+   <interaction i="18" j="56" r0="7.654077e-01" eps="1.000000e+00"/>
+   <interaction i="19" j="55" r0="6.522613e-01" eps="1.000000e+00"/>
+   <interaction i="19" j="56" r0="4.760458e-01" eps="1.000000e+00"/>
+   <interaction i="19" j="57" r0="4.738096e-01" eps="1.000000e+00"/>
+   <interaction i="20" j="55" r0="5.543145e-01" eps="1.000000e+00"/>
+   <interaction i="21" j="25" r0="6.217650e-01" eps="1.000000e+00"/>
+   <interaction i="21" j="29" r0="1.065781e+00" eps="1.000000e+00"/>
+   <interaction i="21" j="54" r0="8.328996e-01" eps="1.000000e+00"/>
+   <interaction i="21" j="55" r0="5.210679e-01" eps="1.000000e+00"/>
+   <interaction i="21" j="56" r0="6.119274e-01" eps="1.000000e+00"/>
+   <interaction i="22" j="26" r0="6.531935e-01" eps="1.000000e+00"/>
+   <interaction i="22" j="52" r0="6.489508e-01" eps="1.000000e+00"/>
+   <interaction i="22" j="53" r0="5.926873e-01" eps="1.000000e+00"/>
+   <interaction i="22" j="54" r0="5.420777e-01" eps="1.000000e+00"/>
+   <interaction i="22" j="55" r0="3.931932e-01" eps="1.000000e+00"/>
+   <interaction i="23" j="27" r0="6.276848e-01" eps="1.000000e+00"/>
+   <interaction i="23" j="43" r0="8.538160e-01" eps="1.000000e+00"/>
+   <interaction i="23" j="50" r0="6.812185e-01" eps="1.000000e+00"/>
+   <interaction i="23" j="51" r0="6.319106e-01" eps="1.000000e+00"/>
+   <interaction i="23" j="52" r0="4.480853e-01" eps="1.000000e+00"/>
+   <interaction i="23" j="54" r0="6.020376e-01" eps="1.000000e+00"/>
+   <interaction i="23" j="56" r0="6.693514e-01" eps="1.000000e+00"/>
+   <interaction i="23" j="59" r0="1.026440e+00" eps="1.000000e+00"/>
+   <interaction i="24" j="28" r0="6.375219e-01" eps="1.000000e+00"/>
+   <interaction i="24" j="52" r0="4.543357e-01" eps="1.000000e+00"/>
+   <interaction i="25" j="29" r0="6.335222e-01" eps="1.000000e+00"/>
+   <interaction i="26" j="30" r0="6.347584e-01" eps="1.000000e+00"/>
+   <interaction i="26" j="43" r0="9.528599e-01" eps="1.000000e+00"/>
+   <interaction i="26" j="56" r0="8.884858e-01" eps="1.000000e+00"/>
+   <interaction i="27" j="31" r0="6.233091e-01" eps="1.000000e+00"/>
+   <interaction i="27" j="38" r0="5.415282e-01" eps="1.000000e+00"/>
+   <interaction i="27" j="41" r0="7.138272e-01" eps="1.000000e+00"/>
+   <interaction i="27" j="43" r0="8.500625e-01" eps="1.000000e+00"/>
+   <interaction i="27" j="52" r0="8.395646e-01" eps="1.000000e+00"/>
+   <interaction i="28" j="32" r0="6.097874e-01" eps="1.000000e+00"/>
+   <interaction i="29" j="33" r0="6.238141e-01" eps="1.000000e+00"/>
+   <interaction i="30" j="34" r0="5.811358e-01" eps="1.000000e+00"/>
+   <interaction i="30" j="35" r0="6.956248e-01" eps="1.000000e+00"/>
+   <interaction i="30" j="36" r0="6.765415e-01" eps="1.000000e+00"/>
+   <interaction i="30" j="41" r0="9.055311e-01" eps="1.000000e+00"/>
+   <interaction i="30" j="43" r0="1.082687e+00" eps="1.000000e+00"/>
+   <interaction i="30" j="69" r0="9.952255e-01" eps="1.000000e+00"/>
+   <interaction i="31" j="35" r0="4.307523e-01" eps="1.000000e+00"/>
+   <interaction i="31" j="36" r0="4.670369e-01" eps="1.000000e+00"/>
+   <interaction i="31" j="37" r0="5.612429e-01" eps="1.000000e+00"/>
+   <interaction i="31" j="38" r0="6.452714e-01" eps="1.000000e+00"/>
+   <interaction i="31" j="41" r0="9.212319e-01" eps="1.000000e+00"/>
+   <interaction i="36" j="40" r0="6.999257e-01" eps="1.000000e+00"/>
+   <interaction i="36" j="41" r0="7.341847e-01" eps="1.000000e+00"/>
+   <interaction i="36" j="69" r0="1.051699e+00" eps="1.000000e+00"/>
+   <interaction i="36" j="71" r0="8.702119e-01" eps="1.000000e+00"/>
+   <interaction i="37" j="41" r0="6.981744e-01" eps="1.000000e+00"/>
+   <interaction i="39" j="72" r0="7.925675e-01" eps="1.000000e+00"/>
+   <interaction i="39" j="74" r0="8.900538e-01" eps="1.000000e+00"/>
+   <interaction i="40" j="70" r0="8.271103e-01" eps="1.000000e+00"/>
+   <interaction i="40" j="71" r0="5.260250e-01" eps="1.000000e+00"/>
+   <interaction i="40" j="72" r0="4.818211e-01" eps="1.000000e+00"/>
+   <interaction i="40" j="73" r0="5.616774e-01" eps="1.000000e+00"/>
+   <interaction i="41" j="69" r0="6.485183e-01" eps="1.000000e+00"/>
+   <interaction i="41" j="70" r0="6.256750e-01" eps="1.000000e+00"/>
+   <interaction i="41" j="71" r0="5.051349e-01" eps="1.000000e+00"/>
+   <interaction i="41" j="72" r0="6.361703e-01" eps="1.000000e+00"/>
+   <interaction i="42" j="49" r0="6.850534e-01" eps="1.000000e+00"/>
+   <interaction i="42" j="68" r0="8.121093e-01" eps="1.000000e+00"/>
+   <interaction i="42" j="69" r0="5.668285e-01" eps="1.000000e+00"/>
+   <interaction i="42" j="70" r0="5.107473e-01" eps="1.000000e+00"/>
+   <interaction i="42" j="72" r0="6.885855e-01" eps="1.000000e+00"/>
+   <interaction i="43" j="48" r0="8.374855e-01" eps="1.000000e+00"/>
+   <interaction i="43" j="49" r0="5.736649e-01" eps="1.000000e+00"/>
+   <interaction i="43" j="50" r0="5.522141e-01" eps="1.000000e+00"/>
+   <interaction i="43" j="67" r0="6.439297e-01" eps="1.000000e+00"/>
+   <interaction i="43" j="68" r0="5.700907e-01" eps="1.000000e+00"/>
+   <interaction i="43" j="69" r0="4.810679e-01" eps="1.000000e+00"/>
+   <interaction i="44" j="48" r0="5.566503e-01" eps="1.000000e+00"/>
+   <interaction i="44" j="49" r0="4.635363e-01" eps="1.000000e+00"/>
+   <interaction i="44" j="67" r0="5.609919e-01" eps="1.000000e+00"/>
+   <interaction i="44" j="68" r0="4.953471e-01" eps="1.000000e+00"/>
+   <interaction i="45" j="50" r0="7.121371e-01" eps="1.000000e+00"/>
+   <interaction i="45" j="59" r0="8.212454e-01" eps="1.000000e+00"/>
+   <interaction i="45" j="60" r0="9.782008e-01" eps="1.000000e+00"/>
+   <interaction i="45" j="61" r0="8.128765e-01" eps="1.000000e+00"/>
+   <interaction i="45" j="65" r0="8.674290e-01" eps="1.000000e+00"/>
+   <interaction i="45" j="66" r0="7.379611e-01" eps="1.000000e+00"/>
+   <interaction i="45" j="67" r0="5.087725e-01" eps="1.000000e+00"/>
+   <interaction i="48" j="59" r0="8.914728e-01" eps="1.000000e+00"/>
+   <interaction i="49" j="59" r0="1.027751e+00" eps="1.000000e+00"/>
+   <interaction i="50" j="59" r0="8.189354e-01" eps="1.000000e+00"/>
+   <interaction i="50" j="61" r0="1.089947e+00" eps="1.000000e+00"/>
+   <interaction i="50" j="67" r0="9.457119e-01" eps="1.000000e+00"/>
+   <interaction i="51" j="59" r0="9.984164e-01" eps="1.000000e+00"/>
+   <interaction i="54" j="58" r0="6.252007e-01" eps="1.000000e+00"/>
+   <interaction i="54" j="59" r0="8.201925e-01" eps="1.000000e+00"/>
+   <interaction i="55" j="59" r0="7.333363e-01" eps="1.000000e+00"/>
+   <interaction i="56" j="60" r0="6.533928e-01" eps="1.000000e+00"/>
+   <interaction i="56" j="61" r0="5.595153e-01" eps="1.000000e+00"/>
+   <interaction i="61" j="65" r0="6.341942e-01" eps="1.000000e+00"/>
+   <interaction i="61" j="67" r0="8.972683e-01" eps="1.000000e+00"/>
+  </contacts_type>
+ </contacts>
+</OpenSMOGforces>

@@ -20,8 +20,6 @@ parser.add_argument("-x","-xml",type=str,help="Input forcefield XML file.")
 parser.add_argument("-c","-cmap",type=str,help="Input SuBMIT-contact-map file.")
 parser.add_argument("-n","-nrep",type=int,help=
 "Number of non-interacting replicas. Default 1",default=1)
-parser.add_argument("-steps",type=int,
-help="Number of simulations steps. Default=10000000",default=10000000)
 args=parser.parse_args()
 
 def simAnnealing(n_rep):
@@ -39,7 +37,7 @@ def simAnnealing(n_rep):
 
     # create SBM object 
     sbm_1=SBM(name="Output", time_step=dt, collision_rate=colrate,
-              r_cutoff=r_cut, temperature=T, pbc=True, cmm=True)
+              r_cutoff=r_cut, temperature=T, pbc=True, cmm=False)
 
     # loading the structure and forcefield files.
     assert args.g is not None, "Please provide GRO file using -g option."
@@ -87,19 +85,22 @@ def simAnnealing(n_rep):
             T_in_K,n_steps=temperatures[j],step_list[j]
             # setting new simulation temperature and velocities
             sbm_1.simulation.integrator.setTemperature(T_in_K*unit.kelvin)
-            sbm_1.simulation.context.setVelocitiesToTemperature\
-(T_in_K*unit.kelvin)
+            sbm_1.simulation.context.setVelocitiesToTemperature(T_in_K*unit.kelvin)
             # running steps at the current temperature
             sbm_1.run(nsteps=n_steps, report=True, interval=2000)
+            sbm_1.started=0
 
-    # get n_rep differnet Q values for each of the n_rep different replicas
-    Q0=np.linspace(0.2,0.8,n_rep)
+    # get n_rep different Q values for each of the n_rep different replicas
+    if n_rep == 1:
+        Q0=np.array([0.5])
+    else:
+        Q0=np.linspace(0.2,0.8,n_rep)
 
     # load native contact pairs and distances (convert to nm)
     cmap_pairs=-1+np.intp([l.split()[1:4:2] for l in open(sbm_1_cmapfile)])
     cmap_dists=0.1*np.float64([l.split()[5] for l in open(sbm_1_cmapfile)])
 
-    # loadi the simulated annealing trajectory
+    # load the simulated annealing trajectory
     traj=md.load("SimAn_00/Output_trajectory.xtc",top=sbm_1_grofile)
     tstep=traj.time     # time array
     XYZ=traj.xyz        # coordinates array
@@ -117,18 +118,21 @@ def simAnnealing(n_rep):
 
     # classifying structures into Q0 bins
     # bin margin for each Q0 value
-    margin=0.5*(Q0[1]-Q0[0]) 
+    margin=0.25 if n_rep == 1 else 0.5*(Q0[1]-Q0[0])
 
     # Use Q values to add indices of structures to their Q0 bin.
     str_indices=[]
+    all_indices=np.arange(len(Q))
     for q in Q0:
-        str_indices.append(np.where(np.abs(Q-q)<=margin)[0])
+        matched=np.where(np.abs(Q-q)<=margin)[0]
+        # For n_rep == 1 (or any empty Q bin), fall back to all frames randomly
+        str_indices.append(matched if len(matched) > 0 else all_indices)
 
-    # Select 3 random structures form each bin
-    random_str=[]   # list of randome structure for each Q0 bin
+    # Select 3 random structures from each bin
+    random_str=[]   # list of random structures for each Q0 bin
     n_rnd_str=3     # number of random structures per Q0 bin
 
-    # writing population of structure in each Q0 bin
+    # writing population of structures in each Q0 bin
     with open("SimAn_Q0_hist.xvg","w+") as fout:
         population=0
         for i in range(n_rep):
@@ -139,7 +143,7 @@ def simAnnealing(n_rep):
 
     # setting up the non-interacting replicas in a grid 
 
-    # Number of grid cells per dimension (for 3D cubinc setup)
+    # Number of grid cells per dimension (for 3D cubic setup)
     # minimum cells required = number of replicas
     # actual number of cells is lowest cube number required
     grid_dim=int(np.ceil(n_rep**(1/3)))
@@ -168,17 +172,17 @@ def simAnnealing(n_rep):
     # looping over replica indices
     for i in range(n_rep):
         # looping over number of sets of random structures (= 3) 
-        # generating 3 non-interacting replica strcuture files 
+        # generating 3 non-interacting replica structure files 
         for j in range(n_rnd_str):
-            index=random_str[i][j]  # structure index 
-            rep_xyz=XYZ[index]      # structure coordinate
+            index=random_str[i][j]         # structure index 
+            rep_xyz=XYZ[index].copy()      # copy coordinates so XYZ is not mutated
             # Move replica coordinates centroid to origin [0,0,0]
             rep_xyz-=np.mean(rep_xyz,0) 
             # Create replica mdtraj trajectory object
             rep_trj=md.Trajectory(xyz=rep_xyz+grid_width/2,topology=topol)
-            # Define replica box unit cell dimensions
-            rep_trj.unitcell_lengths=np.array([grid_width]*3)
-            rep_trj.unitcell_angles=np.array([90.0]*3)        
+            # Define replica box unit cell dimensions (shape (1, 3) for single frame)
+            rep_trj.unitcell_lengths=np.full((1,3),grid_width)
+            rep_trj.unitcell_angles=np.full((1,3),90.0)
             # Save per replica structure
             rep_trj.save_gro("SimAn_00/rep%d_%d.gro"%(i,j))
             print ("Generate SimAn_00/rep%d_%d.gro"%(i,j))
@@ -190,28 +194,28 @@ def simAnnealing(n_rep):
             # clear memory 
             del (rep_xyz,rep_trj)
 
+    generated_grofiles=[]
     # Looping over number of structure files to be generated (3)
     for j in range(n_rnd_str):
-        # concatinating transformed coordinates of each replica
+        # concatenating transformed coordinates of each replica
         combined_xyz[j]=\
             np.concatenate([combined_xyz[j][i] for i in range(n_rep)])
 
         # Creating n_rep mdtraj trajectory object using combined topology
         combined_trj=md.Trajectory(xyz=combined_xyz[j],
                                    topology=combined_topol)
-        # Defining box dimensions 
-        combined_trj.unitcell_lengths=np.array([pbc_box_dim]*3)
-        combined_trj.unitcell_angles=np.array([90.0]*3)        
+        # Defining box dimensions (shape (1, 3) for single frame)
+        combined_trj.unitcell_lengths=np.full((1,3),pbc_box_dim)
+        combined_trj.unitcell_angles=np.full((1,3),90.0)
         # Output file name with file index (1/3)
         combined_grofile=\
                 sbm_1_grofile.replace(".gro",".%dnir_%d.gro"%(n_rep,j))
         print (combined_grofile,combined_xyz[j].shape)
         # Saving n_rep replicas combined structure file
         combined_trj.save_gro(combined_grofile)
+        generated_grofiles.append(combined_grofile)
 
-    return 0
+    return generated_grofiles
 
 print ("> Generating NIR structure file with different Q values.")
 n_grofile=simAnnealing(n_rep=args.n)
-
-
